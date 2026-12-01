@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="SNRxAZ5-8fnrHgYWHSv89TLdrGZBaA8onmHV8cwDjRc"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+
+  <!-- Primary SEO Title & Meta Description -->
+  <title>Free VTT File Generator — WebVTT Subtitle Maker &amp; SRT to VTT Converter</title>
+  <meta content="Free online VTT file generator and SRT to VTT converter. Create WebVTT (.vtt) captions from text, scripts, or .srt subtitle files for HTML5 video players in your browser." name="description"/>
+  <meta name="robots" content="index, follow, max-image-preview:large"/>
+  <link rel="canonical" href="https://divcraft.online/vtt-file-generator.html"/>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DivCraft"/>
+  <meta property="og:title" content="Free VTT File Generator — WebVTT Subtitle Maker &amp; SRT to VTT Converter"/>
+  <meta property="og:description" content="Generate clean WebVTT (.vtt) subtitle files from plain text or convert existing .srt files into WebVTT locally in your browser."/>
+  <meta property="og:url" content="https://divcraft.online/vtt-file-generator.html"/>
+  <meta property="og:image" content="https://divcraft.online/logo.png"/>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Free VTT File Generator Online — DivCraft"/>
+  <meta name="twitter:description" content="Free client-side WebVTT (.vtt) file generator and SRT to VTT converter with instant download."/>
+  <meta name="twitter:image" content="https://divcraft.online/logo.png"/>
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
+
+  <!-- Preconnect & Non-Blocking Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  </noscript>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#131b2e",
+            "secondary": "#00687a",
+            "primary-container": "#4f46e5",
+            "outline": "#777587",
+            "on-secondary": "#ffffff",
+            "surface": "#faf8ff",
+            "surface-container-high": "#e2e7ff",
+            "surface-container": "#eaedff",
+            "on-primary": "#ffffff",
+            "tertiary": "#005338",
+            "primary": "#3525cd",
+            "on-surface-variant": "#464555",
+            "outline-variant": "#c7c4d8",
+            "background": "#faf8ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f3ff"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0c1019 !important; color: #e4e9f7 !important; }
+    html.dark .bg-surface { background-color: #0c1019 !important; }
+    html.dark .bg-surface-container-lowest { background-color: #080c14 !important; }
+    html.dark .bg-surface-container-low { background-color: #121826 !important; }
+    html.dark .bg-surface-container { background-color: #182033 !important; }
+    html.dark .bg-surface-container-high { background-color: #1f2a42 !important; }
+    html.dark .text-on-surface { color: #f1f5f9 !important; }
+    html.dark .text-on-surface-variant { color: #94a3b8 !important; }
+
+    html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
+    html:not(.dark) .bg-surface { background-color: #f8fafc !important; }
+    html:not(.dark) .bg-surface-container-lowest { background-color: #ffffff !important; }
+    html:not(.dark) .bg-surface-container-low { background-color: #ffffff !important; }
+    html:not(.dark) .bg-surface-container { background-color: #f1f5f9 !important; }
+    html:not(.dark) .bg-surface-container-high { background-color: #e2e8f0 !important; }
+    html:not(.dark) .text-on-surface { color: #0f172a !important; }
+    html:not(.dark) .text-on-surface-variant { color: #475569 !important; }
+  </style>
+
+  <!-- Structured Schema (JSON-LD: WebApplication + BreadcrumbList + Synced FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://divcraft.online/vtt-file-generator.html#app",
+        "name": "Free VTT File Generator & SRT to VTT Converter",
+        "url": "https://divcraft.online/vtt-file-generator.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online WebVTT (.vtt) file generator and SRT to VTT converter. Create HTML5 video captions from plain text or convert existing .srt files in your browser.",
+        "featureList": "Text to VTT file generator, SRT to VTT converter, WEBVTT header formatting, cue alignment support, instant .vtt file download."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DivCraft Home",
+            "item": "https://divcraft.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free VTT File Generator",
+            "item": "https://divcraft.online/vtt-file-generator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://divcraft.online/vtt-file-generator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a VTT (WebVTT) file used for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A VTT file (Web Video Text Tracks) is the standard caption format for HTML5 video players, web courses, Vimeo, and modern browsers. It displays timed subtitles and accessibility captions directly on web pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert an SRT file to VTT online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your SRT subtitle text or upload your .srt file into the input box above. The converter automatically adds the WEBVTT header and changes timestamp commas to periods so you can download a valid .vtt file right away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I generate a VTT file from plain text or a video script?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste any plain text, video script, or audio transcript into the editor, choose your caption word limit and speaking pace, and generate a timed WebVTT file automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add a VTT file to an HTML5 video tag?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Place a <track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\" default> element inside your HTML5 <video> tag so browsers can load and display your WebVTT captions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my scripts or subtitle files uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every conversion, timestamp calculation, and .vtt file export happens locally inside your browser with zero server uploads."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans flex flex-col min-h-screen transition-colors duration-200">
+
+  <!-- Fixed Top Navigation Header -->
+  <header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline/10 shadow-sm transition-colors duration-200">
+    <div class="h-16 px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <a class="flex items-center gap-2.5 group" href="https://divcraft.online/">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-primary to-cyan-400 p-[1.5px] shadow-sm flex items-center justify-center overflow-hidden">
+          <div class="w-full h-full bg-surface-container-lowest rounded-[10px] flex items-center justify-center overflow-hidden">
+            <img
+              src="logo.png"
+              alt="DivCraft Logo"
+              width="32"
+              height="32"
+              decoding="async"
+              class="w-7 h-7 object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="material-symbols-outlined text-primary text-[20px] hidden" aria-hidden="true">terminal</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">DivCraft</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary uppercase tracking-wider">v2.4</span>
+          </div>
+          <span class="text-[10px] font-mono text-on-surface-variant font-medium tracking-wide">Client-Side Hub</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="https://divcraft.online/" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-xs font-mono font-medium transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden xs:inline sm:inline">All Tools</span>
+        </a>
+
+        <button type="button" aria-label="Toggle Theme Mode" class="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-all active:scale-90" id="themeToggleBtn" title="Toggle Light / Dark Mode">
+          <span class="material-symbols-outlined text-[20px] text-amber-400" id="themeIconLight" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-[20px] text-indigo-400 hidden" id="themeIconDark" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[11px] font-mono font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Zero Server I/O</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full pt-20 sm:pt-24 pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-5 sm:gap-6 pt-3">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-mono text-on-surface-variant overflow-x-auto whitespace-nowrap">
+        <a href="https://divcraft.online/" class="hover:text-primary transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-on-surface font-semibold">Free VTT File Generator</span>
+      </nav>
+
+      <!-- Hero Header -->
+      <section class="flex flex-col gap-2.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full w-fit border border-outline/10 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono text-primary font-semibold text-[11px]">WebVTT Caption Builder · SRT to VTT Converter · HTML5 Video Ready</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-on-surface leading-tight">
+          Free VTT File Generator &amp; SRT to VTT Converter
+        </h1>
+        <p class="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
+          Generate clean <strong>WebVTT (.vtt) subtitle files</strong> from plain text or convert existing <code>.srt</code> captions into valid WebVTT format in your browser. Looking for standard video editor captions? Use our <a href="https://divcraft.online/srt-file-generator.html" class="text-primary font-semibold underline hover:opacity-80">Free SRT File Generator</a>.
+        </p>
+      </section>
+
+      <!-- Main Interactive Tool Card -->
+      <section class="bg-surface-container-low border border-outline/15 rounded-2xl p-3.5 sm:p-6 shadow-sm flex flex-col gap-5">
+
+        <!-- Top Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-outline/10">
+          <div class="flex items-center gap-2 text-xs font-mono text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">closed_caption</span>
+            <span>Text or SRT to WebVTT (.VTT) Builder</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="loadSampleVttBtn" class="px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-mono font-semibold transition-colors">
+              Load Sample
+            </button>
+            <button type="button" id="clearVttBtn" class="px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-rose-500 text-xs font-mono transition-colors">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Timing & Formatting Options -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-container-lowest border border-outline/15 rounded-xl p-3.5">
+          <div>
+            <label for="vttWordsPerCue" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">Max Words Per Cue</label>
+            <input id="vttWordsPerCue" type="number" min="3" max="25" value="10" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary"/>
+          </div>
+          <div>
+            <label for="vttPaceSelect" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">Speaking Speed (For Plain Text)</label>
+            <select id="vttPaceSelect" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary">
+              <option value="2.0">Slow Narration (~120 WPM)</option>
+              <option value="2.5" selected>Normal Video / Voiceover (~150 WPM)</option>
+              <option value="3.2">Fast Presentation (~190 WPM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="vttCueAlignSelect" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">WebVTT Cue Alignment</label>
+            <select id="vttCueAlignSelect" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary">
+              <option value="" selected>Default (Standard)</option>
+              <option value="align:middle">align:middle (Centered)</option>
+              <option value="align:start">align:start (Left)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left: Input -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="vttInputBox" class="text-xs font-mono font-semibold text-on-surface">1. Paste Plain Text, Script, or Existing .SRT</label>
+              <span id="vttModeBadge" class="text-[11px] font-mono text-on-surface-variant">Auto-detect mode</span>
+            </div>
+            <textarea
+              id="vttInputBox"
+              rows="12"
+              placeholder="Paste plain text OR paste existing SRT captions to convert into WebVTT..."
+              class="w-full rounded-xl bg-surface-container-lowest border border-outline/15 p-3.5 text-xs sm:text-sm text-on-surface focus:outline-none focus:border-primary leading-relaxed"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-mono text-on-surface cursor-pointer transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">upload_file</span>
+                <span>Import .SRT / .TXT</span>
+                <input id="importSrtOrTxtFile" type="file" accept=".srt,.txt,.vtt" class="hidden"/>
+              </label>
+              <button type="button" id="generateVttBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-mono font-semibold shadow-sm active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_fix_high</span>
+                <span>Generate VTT</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Generated VTT Output -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="vttOutputBox" class="text-xs font-mono font-semibold text-on-surface">2. Generated WebVTT (.VTT) Output (Editable)</label>
+              <span id="vttCueCountBadge" class="text-[11px] font-mono text-emerald-500 font-semibold">0 cues</span>
+            </div>
+            <textarea
+              id="vttOutputBox"
+              rows="12"
+              aria-label="Generated WebVTT Subtitle Content"
+              class="w-full rounded-xl bg-surface-container-lowest border border-outline/15 p-3.5 font-mono text-xs text-on-surface focus:outline-none focus:border-primary leading-relaxed whitespace-pre overflow-x-auto"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" id="copyVttBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-mono font-semibold transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span>Copy VTT</span>
+              </button>
+              <button type="button" id="downloadVttBtn" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-semibold shadow-sm active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Download .VTT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Easy Human English SEO Guide (~550 Words) -->
+      <article class="bg-surface-container-low border border-outline/15 rounded-2xl p-5 sm:p-8 shadow-sm flex flex-col gap-4 leading-relaxed">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-primary">WebVTT Guide &amp; Conversion</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-on-surface">
+            How to Generate WebVTT (.VTT) Captions and Convert SRT to VTT
+          </h2>
+        </div>
+
+        <p class="text-sm text-on-surface-variant">
+          When you embed videos on a website, learning portal, or HTML5 media player, browsers expect captions in <strong>WebVTT</strong> (<code>.vtt</code>) format. Our <strong>free VTT file generator</strong> lets you build timed WebVTT captions directly from a written script or convert an existing <code>.srt</code> file into clean WebVTT syntax in one step.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          Create a VTT File from Plain Text or Audio Scripts
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          If you are starting from a plain text script or voiceover transcript, paste your text into the left panel. The tool automatically places the required <code>WEBVTT</code> header at the top, splits long paragraphs into readable lines, and assigns start and end timestamps based on your selected speaking speed. You can also apply optional cue alignment settings like <code>align:middle</code> for consistent caption placement across desktop and mobile players.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          Instant SRT to VTT Converter Online
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          Already created subtitles for YouTube or your video editor? Paste your existing SRT blocks or click <em>Import .SRT / .TXT</em> above. The converter detects SRT timecodes automatically, adds the <code>WEBVTT</code> header, and replaces timestamp commas with periods so your captions pass HTML5 validation without manual edits. If you ever need to go the other way or generate SubRip files from scratch, switch over to our <a href="https://divcraft.online/srt-file-generator.html" class="text-primary font-semibold underline hover:opacity-80">Free SRT File Generator</a>.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          Adding WebVTT Captions to Your Website
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          Once you download your <code>captions.vtt</code> file, upload it alongside your video and include a standard <code>&lt;track&gt;</code> element inside your HTML5 <code>&lt;video&gt;</code> player. Screen readers, mobile browsers, and search engines can read WebVTT tracks cleanly, making your video content more accessible and easier to follow.
+        </p>
+      </article>
+
+      <!-- FAQ Section (Synced 1:1 with JSON-LD FAQPage) -->
+      <section aria-labelledby="faq-title" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <span class="text-primary text-xs font-mono font-semibold uppercase tracking-wider">Common Questions</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-on-surface" id="faq-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>What is a VTT (WebVTT) file used for?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              A VTT file (Web Video Text Tracks) is the standard caption format for HTML5 video players, web courses, Vimeo, and modern browsers. It displays timed subtitles and accessibility captions directly on web pages.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>How do I convert an SRT file to VTT online?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Paste your SRT subtitle text or upload your <code>.srt</code> file into the input box above. The converter automatically adds the <code>WEBVTT</code> header and changes timestamp commas to periods so you can download a valid <code>.vtt</code> file right away.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>Can I generate a VTT file from plain text or a video script?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Yes. Paste any plain text, video script, or audio transcript into the editor, choose your caption word limit and speaking pace, and generate a timed WebVTT file automatically.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>How do I add a VTT file to an HTML5 video tag?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Place a <code>&lt;track kind="captions" src="captions.vtt" srclang="en" label="English" default&gt;</code> element inside your HTML5 <code>&lt;video&gt;</code> tag so browsers can load and display your WebVTT captions.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>Are my scripts or subtitle files uploaded to any server?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              No. Every conversion, timestamp calculation, and <code>.vtt</code> file export happens locally inside your browser with zero server uploads.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Internal Linking: Related Subtitle & Text Tools on DivCraft -->
+      <section class="flex flex-col gap-3 pt-2">
+        <h2 class="text-base sm:text-lg font-bold text-on-surface">Related Tools on DivCraft</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a href="https://divcraft.online/srt-file-generator.html" class="p-4 rounded-xl bg-surface-container-low border border-primary/30 hover:border-primary transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-primary">Free SRT File Generator</span>
+            <span class="text-xs text-on-surface-variant">Convert text, video scripts, and AI voiceovers into timed .srt captions.</span>
+          </a>
+          <a href="https://divcraft.online/markdown-table-generator.html" class="p-4 rounded-xl bg-surface-container-low border border-outline/15 hover:border-primary/50 transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-on-surface">Markdown Table Generator</span>
+            <span class="text-xs text-on-surface-variant">Convert Excel or CSV to Markdown tables and export PNG images.</span>
+          </a>
+          <a href="https://divcraft.online/og-meta-social-card-previewer.html" class="p-4 rounded-xl bg-surface-container-low border border-outline/15 hover:border-primary/50 transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-on-surface">OG Meta Social Card Previewer</span>
+            <span class="text-xs text-on-surface-variant">Check Open Graph meta tags and preview WhatsApp, X, and LinkedIn cards.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-4 pt-6 border-t border-outline/15 text-xs text-on-surface-variant flex flex-col items-center gap-3 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px]">
+          <a class="hover:text-primary transition-colors" href="https://divcraft.online/">Home</a>
+          <a class="hover:text-primary transition-colors" href="https://divcraft.online/srt-file-generator.html">SRT Generator</a>
+          <a class="hover:text-primary transition-colors" href="privacy-policy.html">Privacy Policy</a>
+          <a class="hover:text-primary transition-colors" href="Terms.html">Terms of Service</a>
+          <a class="hover:text-primary transition-colors" href="Contact-us.html">Contact Us</a>
+          <a class="hover:text-primary transition-colors" href="Cookie.html">Cookie Policy</a>
+          <a class="hover:text-primary transition-colors" href="Disclaimer.html">Disclaimer</a>
+        </div>
+        <p class="text-[11px] text-on-surface-variant/70">© 2026 DivCraft Hub · 100% Client-Side Developer &amp; Utility Tools.</p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dark/Light Theme Sync
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const lightIcon = document.getElementById('themeIconLight');
+      const darkIcon = document.getElementById('themeIconDark');
+      const rootHtml = document.documentElement;
+
+      function updateThemeIcons(isDark) {
+        if (isDark) {
+          rootHtml.classList.add('dark');
+          lightIcon?.classList.remove('hidden');
+          darkIcon?.classList.add('hidden');
+        } else {
+          rootHtml.classList.remove('dark');
+          darkIcon?.classList.remove('hidden');
+          lightIcon?.classList.add('hidden');
+        }
+      }
+      updateThemeIcons(localStorage.getItem('devcraft_theme') === 'dark');
+      themeToggleBtn?.addEventListener('click', () => {
+        const willBeDark = !rootHtml.classList.contains('dark');
+        updateThemeIcons(willBeDark);
+        localStorage.setItem('devcraft_theme', willBeDark ? 'dark' : 'light');
+      });
+
+      // 2. VTT Generator & SRT-to-VTT Logic
+      const vttInputBox = document.getElementById('vttInputBox');
+      const vttOutputBox = document.getElementById('vttOutputBox');
+      const vttWordsPerCue = document.getElementById('vttWordsPerCue');
+      const vttPaceSelect = document.getElementById('vttPaceSelect');
+      const vttCueAlignSelect = document.getElementById('vttCueAlignSelect');
+      const vttModeBadge = document.getElementById('vttModeBadge');
+      const vttCueCountBadge = document.getElementById('vttCueCountBadge');
+
+      function formatVttTime(totalSeconds) {
+        const safe = Math.max(0, totalSeconds);
+        const hrs = Math.floor(safe / 3600);
+        const mins = Math.floor((safe % 3600) / 60);
+        const secs = Math.floor(safe % 60);
+        const ms = Math.round((safe - Math.floor(safe)) * 1000);
+        const pad = (n, len = 2) => String(n).padStart(len, '0');
+        return `${pad(hrs)}:${pad(mins)}:${pad(secs)}.${pad(ms, 3)}`;
+      }
+
+      function convertSrtToVtt(rawSrt, alignSetting) {
+        const blocks = rawSrt.trim().split(/\n\s*\n/);
+        const cues = [];
+        blocks.forEach(block => {
+          const lines = block.trim().split(/\r?\n/);
+          const timeIdx = lines.findIndex(l => l.includes('-->'));
+          if (timeIdx === -1) return;
+          let timeLine = lines[timeIdx].replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2').trim();
+          if (alignSetting && !timeLine.includes('align:')) {
+            timeLine += ` ${alignSetting}`;
+          }
+          const text = lines.slice(timeIdx + 1).join('\n').trim();
+          if (text) {
+            cues.push(`${timeLine}\n${text}`);
+          }
+        });
+        vttCueCountBadge.textContent = `${cues.length} cues`;
+        return cues.length ? `WEBVTT\n\n${cues.join('\n\n')}` : '';
+      }
+
+      function buildVtt() {
+        const raw = vttInputBox.value.trim();
+        const alignSetting = vttCueAlignSelect.value;
+
+        if (!raw) {
+          vttModeBadge.textContent = 'Auto-detect mode';
+          vttCueCountBadge.textContent = '0 cues';
+          vttOutputBox.value = '';
+          return;
+        }
+
+        // Detect existing SRT or VTT timecodes
+        if (/\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}/.test(raw)) {
+          vttModeBadge.textContent = 'SRT → WebVTT Mode';
+          const cleanedInput = raw.replace(/^WEBVTT[^\n]*\n+/i, '');
+          vttOutputBox.value = convertSrtToVtt(cleanedInput, alignSetting);
+          return;
+        }
+
+        vttModeBadge.textContent = 'Plain Text → WebVTT Mode';
+        const words = raw.split(/\s+/).filter(Boolean);
+        const maxWords = Math.min(25, Math.max(3, parseInt(vttWordsPerCue.value, 10) || 10));
+        const wordsPerSec = parseFloat(vttPaceSelect.value) || 2.5;
+        let currentTime = 0;
+
+        const chunks = [];
+        let bucket = [];
+        words.forEach(word => {
+          bucket.push(word);
+          const endsSentence = /[.!?।؟]$/.test(word);
+          if (bucket.length >= maxWords || (endsSentence && bucket.length >= Math.max(4, Math.floor(maxWords * 0.6)))) {
+            chunks.push(bucket.join(' '));
+            bucket = [];
+          }
+        });
+        if (bucket.length > 0) chunks.push(bucket.join(' '));
+
+        const cues = chunks.map(line => {
+          const lineWords = line.split(/\s+/).length;
+          const duration = Math.max(1.4, lineWords / wordsPerSec);
+          const startStr = formatVttTime(currentTime);
+          const endStr = formatVttTime(currentTime + duration);
+          currentTime += duration + 0.15;
+          const suffix = alignSetting ? ` ${alignSetting}` : '';
+          return `${startStr} --> ${endStr}${suffix}\n${line}`;
+        });
+
+        vttCueCountBadge.textContent = `${cues.length} cues`;
+        vttOutputBox.value = cues.length ? `WEBVTT\n\n${cues.join('\n\n')}` : '';
+      }
+
+      document.getElementById('generateVttBtn')?.addEventListener('click', buildVtt);
+      vttInputBox?.addEventListener('input', buildVtt);
+      [vttWordsPerCue, vttPaceSelect, vttCueAlignSelect].forEach(el => {
+        el?.addEventListener('change', buildVtt);
+        el?.addEventListener('input', buildVtt);
+      });
+
+      document.getElementById('importSrtOrTxtFile')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          vttInputBox.value = String(reader.result || '');
+          buildVtt();
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('loadSampleVttBtn')?.addEventListener('click', () => {
+        vttInputBox.value = "1\n00:00:00,000 --> 00:00:03,200\nWelcome to DivCraft WebVTT Caption Generator.\n\n2\n00:00:03,350 --> 00:00:06,800\nConvert any SRT subtitle file or plain script into clean .vtt format.";
+        buildVtt();
+      });
+
+      document.getElementById('clearVttBtn')?.addEventListener('click', () => {
+        vttInputBox.value = '';
+        vttOutputBox.value = '';
+        vttModeBadge.textContent = 'Auto-detect mode';
+        vttCueCountBadge.textContent = '0 cues';
+      });
+
+      const copyVttBtn = document.getElementById('copyVttBtn');
+      copyVttBtn?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(vttOutputBox.value);
+        const orig = copyVttBtn.innerHTML;
+        copyVttBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span><span>Copied!</span>`;
+        setTimeout(() => { copyVttBtn.innerHTML = orig; }, 1500);
+      });
+
+      document.getElementById('downloadVttBtn')?.addEventListener('click', () => {
+        if (!vttOutputBox.value.trim()) return;
+        const blob = new Blob([vttOutputBox.value], { type: 'text/vtt;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'captions.vtt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const toggle = item.querySelector('.faq-toggle');
+        const content = item.querySelector('.faq-content');
+        const arrow = item.querySelector('.faq-arrow');
+        toggle?.addEventListener('click', () => {
+          const isClosed = content.classList.contains('hidden');
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.querySelector('.faq-content')?.classList.add('hidden');
+            const a = other.querySelector('.faq-arrow');
+            if (a) a.style.transform = 'rotate(0deg)';
+          });
+          if (isClosed) {
+            content.classList.remove('hidden');
+            if (arrow) arrow.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      // Load initial sample on first open
+      document.getElementById('loadSampleVttBtn')?.click();
+    });
+  </script>
+</body>
+</html>
