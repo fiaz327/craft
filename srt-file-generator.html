@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="SNRxAZ5-8fnrHgYWHSv89TLdrGZBaA8onmHV8cwDjRc"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+
+  <!-- Primary SEO Title & Meta Description -->
+  <title>Free SRT File Generator — Text, Video, Audio &amp; AI Script to SRT</title>
+  <meta content="Free online SRT file generator. Convert plain text, video scripts, audio transcripts, or AI voiceovers from ElevenLabs into timed .srt subtitle files in your browser." name="description"/>
+  <meta name="robots" content="index, follow, max-image-preview:large"/>
+  <link rel="canonical" href="https://divcraft.online/srt-file-generator.html"/>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DivCraft"/>
+  <meta property="og:title" content="Free SRT File Generator — Text, Video, Audio &amp; AI Script to SRT"/>
+  <meta property="og:description" content="Create clean .srt subtitle files from text, video scripts, audio transcripts, or AI voiceovers locally in your browser with automatic timestamps."/>
+  <meta property="og:url" content="https://divcraft.online/srt-file-generator.html"/>
+  <meta property="og:image" content="https://divcraft.online/logo.png"/>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Free SRT File Generator Online — DivCraft"/>
+  <meta name="twitter:description" content="Free browser-based text to SRT file generator with auto-timing, cue editor, and instant .srt download."/>
+  <meta name="twitter:image" content="https://divcraft.online/logo.png"/>
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
+
+  <!-- Preconnect & Non-Blocking Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  </noscript>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#131b2e",
+            "secondary": "#00687a",
+            "primary-container": "#4f46e5",
+            "outline": "#777587",
+            "on-secondary": "#ffffff",
+            "surface": "#faf8ff",
+            "surface-container-high": "#e2e7ff",
+            "surface-container": "#eaedff",
+            "on-primary": "#ffffff",
+            "tertiary": "#005338",
+            "primary": "#3525cd",
+            "on-surface-variant": "#464555",
+            "outline-variant": "#c7c4d8",
+            "background": "#faf8ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f3ff"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0c1019 !important; color: #e4e9f7 !important; }
+    html.dark .bg-surface { background-color: #0c1019 !important; }
+    html.dark .bg-surface-container-lowest { background-color: #080c14 !important; }
+    html.dark .bg-surface-container-low { background-color: #121826 !important; }
+    html.dark .bg-surface-container { background-color: #182033 !important; }
+    html.dark .bg-surface-container-high { background-color: #1f2a42 !important; }
+    html.dark .text-on-surface { color: #f1f5f9 !important; }
+    html.dark .text-on-surface-variant { color: #94a3b8 !important; }
+
+    html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
+    html:not(.dark) .bg-surface { background-color: #f8fafc !important; }
+    html:not(.dark) .bg-surface-container-lowest { background-color: #ffffff !important; }
+    html:not(.dark) .bg-surface-container-low { background-color: #ffffff !important; }
+    html:not(.dark) .bg-surface-container { background-color: #f1f5f9 !important; }
+    html:not(.dark) .bg-surface-container-high { background-color: #e2e8f0 !important; }
+    html:not(.dark) .text-on-surface { color: #0f172a !important; }
+    html:not(.dark) .text-on-surface-variant { color: #475569 !important; }
+  </style>
+
+  <!-- Structured Schema (JSON-LD: WebApplication + BreadcrumbList + Synced FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://divcraft.online/srt-file-generator.html#app",
+        "name": "Free SRT File Generator",
+        "url": "https://divcraft.online/srt-file-generator.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online SRT file generator to convert plain text, video scripts, audio transcripts, and AI voiceover scripts into properly timed .srt subtitle files in your browser.",
+        "featureList": "Text to SRT file generator, automatic timestamp builder, speaking speed pacing, VTT to SRT conversion, live subtitle cue editor, instant .srt download."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DivCraft Home",
+            "item": "https://divcraft.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free SRT File Generator",
+            "item": "https://divcraft.online/srt-file-generator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://divcraft.online/srt-file-generator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does this free SRT file generator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your video script, audio transcript, or plain text into the box, choose your line length and reading speed, and click Generate SRT. The tool splits your text into clean subtitle blocks with sequential numbers and exact timestamps ready to download as a .srt file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this text to SRT file generator for ElevenLabs or AI voiceovers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you generated voice audio using ElevenLabs or another AI voice tool, paste the exact script you used into this generator, match the speaking speed to your audio length, and download the timed .srt captions for YouTube, CapCut, or Premiere Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I make an SRT file from a video or audio file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you have a video or audio recording, you can load the media file in our local player preview or paste your transcript text, adjust the start and end timestamps to match each spoken line, and export the final .srt subtitle file directly in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between SRT and VTT subtitle files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SRT files use numbered blocks and commas for milliseconds (00:00:02,500) and work in almost every video editor and social platform. VTT (WebVTT) files start with WEBVTT and use dots for milliseconds (00:00:02.500) for HTML5 web video players."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this SRT file generator free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, it is 100% free with no sign-up or daily limit. All text formatting, timing calculations, and file downloads happen locally inside your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans flex flex-col min-h-screen transition-colors duration-200">
+
+  <!-- Fixed Top Navigation Header -->
+  <header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline/10 shadow-sm transition-colors duration-200">
+    <div class="h-16 px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <a class="flex items-center gap-2.5 group" href="https://divcraft.online/">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-primary to-cyan-400 p-[1.5px] shadow-sm flex items-center justify-center overflow-hidden">
+          <div class="w-full h-full bg-surface-container-lowest rounded-[10px] flex items-center justify-center overflow-hidden">
+            <img
+              src="logo.png"
+              alt="DivCraft Logo"
+              width="32"
+              height="32"
+              decoding="async"
+              class="w-7 h-7 object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="material-symbols-outlined text-primary text-[20px] hidden" aria-hidden="true">terminal</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">DivCraft</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary uppercase tracking-wider">v2.4</span>
+          </div>
+          <span class="text-[10px] font-mono text-on-surface-variant font-medium tracking-wide">Client-Side Hub</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="https://divcraft.online/" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary text-xs font-mono font-medium transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden xs:inline sm:inline">All Tools</span>
+        </a>
+
+        <button type="button" aria-label="Toggle Theme Mode" class="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-all active:scale-90" id="themeToggleBtn" title="Toggle Light / Dark Mode">
+          <span class="material-symbols-outlined text-[20px] text-amber-400" id="themeIconLight" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-[20px] text-indigo-400 hidden" id="themeIconDark" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[11px] font-mono font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Zero Server I/O</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full pt-20 sm:pt-24 pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-5 sm:gap-6 pt-3">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-mono text-on-surface-variant overflow-x-auto whitespace-nowrap">
+        <a href="https://divcraft.online/" class="hover:text-primary transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-on-surface font-semibold">Free SRT File Generator</span>
+      </nav>
+
+      <!-- Hero Header -->
+      <section class="flex flex-col gap-2.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full w-fit border border-outline/10 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono text-primary font-semibold text-[11px]">Text to SRT · Video &amp; Audio Timing · Instant .SRT Download</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-on-surface leading-tight">
+          Free SRT File Generator Online
+        </h1>
+        <p class="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
+          Convert plain text, video scripts, audio transcripts, or AI voiceover text into clean, properly timed <strong>.srt subtitle files</strong> in seconds. Need web captions instead? Switch anytime to our <a href="https://divcraft.online/vtt-file-generator.html" class="text-primary font-semibold underline hover:opacity-80">Free VTT File Generator</a>.
+        </p>
+      </section>
+
+      <!-- Main Interactive Tool Card -->
+      <section class="bg-surface-container-low border border-outline/15 rounded-2xl p-3.5 sm:p-6 shadow-sm flex flex-col gap-5">
+
+        <!-- Top Controls & Settings -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-outline/10">
+          <div class="flex items-center gap-2 text-xs font-mono text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">subtitles</span>
+            <span>Text &amp; Script to SubRip (.SRT) Builder</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="loadSampleSrtBtn" class="px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-mono font-semibold transition-colors">
+              Load Sample Script
+            </button>
+            <button type="button" id="clearSrtBtn" class="px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-rose-500 text-xs font-mono transition-colors">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Timing Options Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-container-lowest border border-outline/15 rounded-xl p-3.5">
+          <div>
+            <label for="wordsPerCueInput" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">Max Words Per Caption</label>
+            <input id="wordsPerCueInput" type="number" min="3" max="25" value="10" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary"/>
+          </div>
+          <div>
+            <label for="speakingPaceSelect" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">Speaking Speed (Pacing)</label>
+            <select id="speakingPaceSelect" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary">
+              <option value="2.0">Slow Narration (~120 WPM)</option>
+              <option value="2.5" selected>Normal Video / AI Voice (~150 WPM)</option>
+              <option value="3.2">Fast YouTube / Short (~190 WPM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="startOffsetInput" class="block text-[11px] font-mono font-semibold text-on-surface mb-1">Start Delay (Seconds)</label>
+            <input id="startOffsetInput" type="number" min="0" max="3600" step="0.5" value="0" class="w-full rounded-xl bg-surface-container border border-outline/15 px-3 py-1.5 text-xs font-mono text-on-surface focus:outline-none focus:border-primary"/>
+          </div>
+        </div>
+
+        <!-- Two-Column Workspace: Input Text & Generated SRT -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left: Script / Transcript Input -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="scriptInputBox" class="text-xs font-mono font-semibold text-on-surface">1. Paste Text, Video Script, or Audio Transcript</label>
+              <span id="wordCountBadge" class="text-[11px] font-mono text-on-surface-variant">0 words</span>
+            </div>
+            <textarea
+              id="scriptInputBox"
+              rows="12"
+              placeholder="Paste your video script, audio transcript, or ElevenLabs voiceover text here..."
+              class="w-full rounded-xl bg-surface-container-lowest border border-outline/15 p-3.5 text-xs sm:text-sm text-on-surface focus:outline-none focus:border-primary leading-relaxed"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-mono text-on-surface cursor-pointer transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">upload_file</span>
+                <span>Import .TXT / .VTT</span>
+                <input id="importTextFile" type="file" accept=".txt,.vtt,.srt" class="hidden"/>
+              </label>
+              <button type="button" id="generateSrtBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-mono font-semibold shadow-sm active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_fix_high</span>
+                <span>Generate SRT</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Generated SRT Output -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="srtOutputBox" class="text-xs font-mono font-semibold text-on-surface">2. Generated .SRT Subtitle Output (Editable)</label>
+              <span id="cueCountBadge" class="text-[11px] font-mono text-emerald-500 font-semibold">0 captions</span>
+            </div>
+            <textarea
+              id="srtOutputBox"
+              rows="12"
+              aria-label="Generated SRT Subtitle Content"
+              class="w-full rounded-xl bg-surface-container-lowest border border-outline/15 p-3.5 font-mono text-xs text-on-surface focus:outline-none focus:border-primary leading-relaxed whitespace-pre overflow-x-auto"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" id="copySrtBtn" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-mono font-semibold transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span>Copy SRT</span>
+              </button>
+              <button type="button" id="downloadSrtBtn" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-semibold shadow-sm active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Download .SRT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Easy Human English SEO Guide (~550 Words) -->
+      <article class="bg-surface-container-low border border-outline/15 rounded-2xl p-5 sm:p-8 shadow-sm flex flex-col gap-4 leading-relaxed">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-primary">Simple Guide &amp; Workflow</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-on-surface">
+            How to Create a Free SRT File from Text, Video, or Audio
+          </h2>
+        </div>
+
+        <p class="text-sm text-on-surface-variant">
+          Captions make every video easier to watch, especially when viewers scroll on mute or follow tutorials in noisy places. Instead of typing timecodes by hand, this <strong>free SRT file generator</strong> turns any written script or transcript into a properly formatted SubRip (<code>.srt</code>) file right in your browser.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          Using a Text to SRT File Generator for Videos and Podcasts
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          When you already have a written script for a YouTube video, course lesson, or social reel, a <strong>text to SRT file generator</strong> saves you from manual formatting. Paste your sentences into the editor above, pick how many words you want on screen at once, and select a speaking speed that matches your voice. Each caption block gets its own number and start-to-end timestamp automatically. You can also fine-tune any line directly in the output box before saving.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          Preparing Captions for AI Voiceovers and ElevenLabs Audio
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          Many creators generate voice tracks using AI tools like ElevenLabs, Murf, or studio recorders and then need matching subtitles for CapCut, Premiere Pro, or YouTube Studio. Simply paste the exact voiceover script you used for your AI audio into this <strong>SRT file generator online</strong>, set the pacing to match the narration speed, and download the <code>.srt</code> file. If you already have an audio or video transcript saved as a <code>.txt</code> or <code>.vtt</code> file, click <em>Import .TXT / .VTT</em> to convert it into clean SRT format immediately.
+        </p>
+
+        <h3 class="text-base sm:text-lg font-bold text-on-surface pt-1">
+          SRT vs. WebVTT: When Should You Convert Formats?
+        </h3>
+        <p class="text-sm text-on-surface-variant">
+          An <code>.srt</code> file is the standard choice for video editing software, YouTube uploads, Facebook, and LinkedIn videos. However, if you embed HTML5 videos directly on a website, web browsers prefer WebVTT (<code>.vtt</code>) tracks. Once your SRT captions are ready, you can open our <a href="https://divcraft.online/vtt-file-generator.html" class="text-primary font-semibold underline hover:opacity-80">VTT File Generator &amp; SRT to VTT Converter</a> to switch formats in one click.
+        </p>
+      </article>
+
+      <!-- FAQ Section (Synced 1:1 with JSON-LD FAQPage) -->
+      <section aria-labelledby="faq-title" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <span class="text-primary text-xs font-mono font-semibold uppercase tracking-wider">Common Questions</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-on-surface" id="faq-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>How does this free SRT file generator work?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Paste your video script, audio transcript, or plain text into the box, choose your line length and reading speed, and click <strong>Generate SRT</strong>. The tool splits your text into clean subtitle blocks with sequential numbers and exact timestamps ready to download as a <code>.srt</code> file.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>Can I use this text to SRT file generator for ElevenLabs or AI voiceovers?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Yes. If you generated voice audio using ElevenLabs or another AI voice tool, paste the exact script you used into this generator, match the speaking speed to your audio length, and download the timed <code>.srt</code> captions for YouTube, CapCut, or Premiere Pro.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>How can I make an SRT file from a video or audio file?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              If you have a video or audio transcript, paste your text or import your transcript file, adjust the start and end timestamps to match each spoken line, and export the final <code>.srt</code> subtitle file directly in your browser.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>What is the difference between SRT and VTT subtitle files?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              SRT files use numbered blocks and commas for milliseconds (<code>00:00:02,500</code>) and work in almost every video editor and social platform. VTT (WebVTT) files start with <code>WEBVTT</code> and use dots for milliseconds (<code>00:00:02.500</code>) for HTML5 web video players.
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-container-low border border-outline/15 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full p-4 flex items-center justify-between gap-3 text-left font-semibold text-xs sm:text-sm text-on-surface">
+              <span>Is this SRT file generator free and private?</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-arrow transition-transform duration-200 shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline/10 pt-2.5">
+              Yes, it is 100% free with no sign-up or daily limit. All text formatting, timing calculations, and file downloads happen locally inside your browser.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Internal Linking: Related Subtitle & Text Tools on DivCraft -->
+      <section class="flex flex-col gap-3 pt-2">
+        <h2 class="text-base sm:text-lg font-bold text-on-surface">Related Tools on DivCraft</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a href="https://divcraft.online/vtt-file-generator.html" class="p-4 rounded-xl bg-surface-container-low border border-primary/30 hover:border-primary transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-primary">Free VTT File Generator (WebVTT)</span>
+            <span class="text-xs text-on-surface-variant">Create .vtt web captions or convert SRT subtitles to WebVTT format.</span>
+          </a>
+          <a href="https://divcraft.online/markdown-table-generator.html" class="p-4 rounded-xl bg-surface-container-low border border-outline/15 hover:border-primary/50 transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-on-surface">Markdown Table Generator</span>
+            <span class="text-xs text-on-surface-variant">Convert Excel or CSV to Markdown tables and export PNG images.</span>
+          </a>
+          <a href="https://divcraft.online/og-meta-social-card-previewer.html" class="p-4 rounded-xl bg-surface-container-low border border-outline/15 hover:border-primary/50 transition-all flex flex-col gap-1">
+            <span class="font-bold text-sm text-on-surface">OG Meta Social Card Previewer</span>
+            <span class="text-xs text-on-surface-variant">Check Open Graph meta tags and preview WhatsApp, X, and LinkedIn cards.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-4 pt-6 border-t border-outline/15 text-xs text-on-surface-variant flex flex-col items-center gap-3 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px]">
+          <a class="hover:text-primary transition-colors" href="https://divcraft.online/">Home</a>
+          <a class="hover:text-primary transition-colors" href="https://divcraft.online/vtt-file-generator.html">VTT Generator</a>
+          <a class="hover:text-primary transition-colors" href="privacy-policy.html">Privacy Policy</a>
+          <a class="hover:text-primary transition-colors" href="Terms.html">Terms of Service</a>
+          <a class="hover:text-primary transition-colors" href="Contact-us.html">Contact Us</a>
+          <a class="hover:text-primary transition-colors" href="Cookie.html">Cookie Policy</a>
+          <a class="hover:text-primary transition-colors" href="Disclaimer.html">Disclaimer</a>
+        </div>
+        <p class="text-[11px] text-on-surface-variant/70">© 2026 DivCraft Hub · 100% Client-Side Developer &amp; Utility Tools.</p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dark/Light Theme Sync
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const lightIcon = document.getElementById('themeIconLight');
+      const darkIcon = document.getElementById('themeIconDark');
+      const rootHtml = document.documentElement;
+
+      function updateThemeIcons(isDark) {
+        if (isDark) {
+          rootHtml.classList.add('dark');
+          lightIcon?.classList.remove('hidden');
+          darkIcon?.classList.add('hidden');
+        } else {
+          rootHtml.classList.remove('dark');
+          darkIcon?.classList.remove('hidden');
+          lightIcon?.classList.add('hidden');
+        }
+      }
+      updateThemeIcons(localStorage.getItem('devcraft_theme') === 'dark');
+      themeToggleBtn?.addEventListener('click', () => {
+        const willBeDark = !rootHtml.classList.contains('dark');
+        updateThemeIcons(willBeDark);
+        localStorage.setItem('devcraft_theme', willBeDark ? 'dark' : 'light');
+      });
+
+      // 2. SRT Generator Logic
+      const scriptInputBox = document.getElementById('scriptInputBox');
+      const srtOutputBox = document.getElementById('srtOutputBox');
+      const wordsPerCueInput = document.getElementById('wordsPerCueInput');
+      const speakingPaceSelect = document.getElementById('speakingPaceSelect');
+      const startOffsetInput = document.getElementById('startOffsetInput');
+      const wordCountBadge = document.getElementById('wordCountBadge');
+      const cueCountBadge = document.getElementById('cueCountBadge');
+
+      function formatSrtTime(totalSeconds) {
+        const safe = Math.max(0, totalSeconds);
+        const hrs = Math.floor(safe / 3600);
+        const mins = Math.floor((safe % 3600) / 60);
+        const secs = Math.floor(safe % 60);
+        const ms = Math.round((safe - Math.floor(safe)) * 1000);
+        const pad = (n, len = 2) => String(n).padStart(len, '0');
+        return `${pad(hrs)}:${pad(mins)}:${pad(secs)},${pad(ms, 3)}`;
+      }
+
+      function convertVttToSrt(rawVtt) {
+        const cleaned = rawVtt.replace(/^WEBVTT[^\n]*\n+/i, '').trim();
+        const blocks = cleaned.split(/\n\s*\n/);
+        let idx = 1;
+        const out = [];
+        blocks.forEach(block => {
+          const lines = block.trim().split(/\r?\n/);
+          const timeLineIdx = lines.findIndex(l => l.includes('-->'));
+          if (timeLineIdx === -1) return;
+          const timeLine = lines[timeLineIdx]
+            .replace(/(\d{2}:\d{2}:\d{2})\.(\d{3})/g, '$1,$2')
+            .replace(/(^|\s)(\d{2}:\d{2})\.(\d{3})/g, '$100:$2,$3')
+            .replace(/\s+[a-zA-Z]+:[^\s]+/g, '');
+          const text = lines.slice(timeLineIdx + 1).join('\n').trim();
+          if (text) {
+            out.push(`${idx++}\n${timeLine}\n${text}`);
+          }
+        });
+        return out.join('\n\n');
+      }
+
+      function buildSrtFromText() {
+        const raw = scriptInputBox.value.trim();
+        if (!raw) {
+          wordCountBadge.textContent = '0 words';
+          cueCountBadge.textContent = '0 captions';
+          srtOutputBox.value = '';
+          return;
+        }
+
+        // If user pasted VTT content directly
+        if (/^WEBVTT/i.test(raw)) {
+          const converted = convertVttToSrt(raw);
+          srtOutputBox.value = converted;
+          const blocks = converted ? converted.split(/\n\s*\n/).length : 0;
+          cueCountBadge.textContent = `${blocks} captions`;
+          return;
+        }
+
+        const words = raw.split(/\s+/).filter(Boolean);
+        wordCountBadge.textContent = `${words.length} words`;
+
+        const maxWords = Math.min(25, Math.max(3, parseInt(wordsPerCueInput.value, 10) || 10));
+        const wordsPerSec = parseFloat(speakingPaceSelect.value) || 2.5;
+        let currentTime = Math.max(0, parseFloat(startOffsetInput.value) || 0);
+
+        // Split cleanly near sentence punctuation when possible
+        const chunks = [];
+        let bucket = [];
+        words.forEach(word => {
+          bucket.push(word);
+          const endsSentence = /[.!?।؟]$/.test(word);
+          if (bucket.length >= maxWords || (endsSentence && bucket.length >= Math.max(4, Math.floor(maxWords * 0.6)))) {
+            chunks.push(bucket.join(' '));
+            bucket = [];
+          }
+        });
+        if (bucket.length > 0) chunks.push(bucket.join(' '));
+
+        const srtBlocks = chunks.map((line, i) => {
+          const lineWords = line.split(/\s+/).length;
+          const duration = Math.max(1.4, lineWords / wordsPerSec);
+          const startStr = formatSrtTime(currentTime);
+          const endStr = formatSrtTime(currentTime + duration);
+          currentTime += duration + 0.15;
+          return `${i + 1}\n${startStr} --> ${endStr}\n${line}`;
+        });
+
+        srtOutputBox.value = srtBlocks.join('\n\n');
+        cueCountBadge.textContent = `${srtBlocks.length} captions`;
+      }
+
+      document.getElementById('generateSrtBtn')?.addEventListener('click', buildSrtFromText);
+      scriptInputBox?.addEventListener('input', buildSrtFromText);
+      [wordsPerCueInput, speakingPaceSelect, startOffsetInput].forEach(el => {
+        el?.addEventListener('change', buildSrtFromText);
+        el?.addEventListener('input', buildSrtFromText);
+      });
+
+      document.getElementById('importTextFile')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          scriptInputBox.value = String(reader.result || '');
+          buildSrtFromText();
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('loadSampleSrtBtn')?.addEventListener('click', () => {
+        scriptInputBox.value = "Welcome to DivCraft. Today we are showing how easy it is to create clean subtitles from your video script. Simply paste your text or AI voiceover transcript here, adjust the reading speed, and download your ready-to-use SRT file in seconds.";
+        buildSrtFromText();
+      });
+
+      document.getElementById('clearSrtBtn')?.addEventListener('click', () => {
+        scriptInputBox.value = '';
+        srtOutputBox.value = '';
+        wordCountBadge.textContent = '0 words';
+        cueCountBadge.textContent = '0 captions';
+      });
+
+      const copySrtBtn = document.getElementById('copySrtBtn');
+      copySrtBtn?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(srtOutputBox.value);
+        const orig = copySrtBtn.innerHTML;
+        copySrtBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span><span>Copied!</span>`;
+        setTimeout(() => { copySrtBtn.innerHTML = orig; }, 1500);
+      });
+
+      document.getElementById('downloadSrtBtn')?.addEventListener('click', () => {
+        if (!srtOutputBox.value.trim()) return;
+        const blob = new Blob([srtOutputBox.value], { type: 'application/x-subrip;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'subtitles.srt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const toggle = item.querySelector('.faq-toggle');
+        const content = item.querySelector('.faq-content');
+        const arrow = item.querySelector('.faq-arrow');
+        toggle?.addEventListener('click', () => {
+          const isClosed = content.classList.contains('hidden');
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.querySelector('.faq-content')?.classList.add('hidden');
+            const a = other.querySelector('.faq-arrow');
+            if (a) a.style.transform = 'rotate(0deg)';
+          });
+          if (isClosed) {
+            content.classList.remove('hidden');
+            if (arrow) arrow.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      // Load initial sample on first open
+      document.getElementById('loadSampleSrtBtn')?.click();
+    });
+  </script>
+</body>
+</html>
